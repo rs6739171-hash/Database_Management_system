@@ -17,9 +17,7 @@ async def test_seller_signup_success(client: AsyncClient):
     assert data["name"] == "Jane Seller"
     assert data["email"] == "jane@example.com"
     assert "id" in data
-    assert "password_hash" in data
-    # Password should be hashed, not plaintext
-    assert data["password_hash"] != "securepassword123"
+    assert "password_hash" not in data
 
 
 @pytest.mark.asyncio

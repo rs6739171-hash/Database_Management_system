@@ -5,7 +5,7 @@ from app.config import db_settings
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
-from app.database.models import Product, Seller
+from app.database.models import Product, Seller, DeliveryPartner
 
 from alembic import context
 

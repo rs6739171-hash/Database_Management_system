@@ -1,40 +1,32 @@
 from uuid import UUID
-from typing import Annotated
-from fastapi import Depends
-from sqlmodel import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from app.database import Product
-from app.schema.models import ProductCreate, ProductUpdate
+from app.database.models import Product, Seller
+from app.schema.models import ProductCreate
+from app.services.base import BaseService
 
 
-class ProductService:
+class ProductService(BaseService[Product]):
     def __init__(self, session: AsyncSession):
-        self.session = session
+        super().__init__(Product, session)
 
     async def get(self, id: UUID) -> Product | None:
-        return await self.session.get(Product, id)
+        return await self._get(id)
 
-    async def add(self, data: ProductCreate, seller_id = None) -> Product:
+    async def add(self, data: ProductCreate, seller: Seller | UUID) -> Product:
+        seller_id = seller.id if isinstance(seller, Seller) else seller
         product = Product(**data.model_dump(), seller_id=seller_id)
-        self.session.add(product)
-        await self.session.commit()
-        await self.session.refresh(product)
-        return product
+        return await self._add(product)
 
     async def update(self, id: UUID, body: dict) -> Product | None:
-        product = await self.session.get(Product,id)
+        product = await self.get(id)
         if product is None:
             return None
         product.sqlmodel_update(body)
-        await self.session.commit()
-        await self.session.refresh(product)
-        return product
+        return await self._update(product)
 
     async def delete(self, id: UUID) -> bool:
         product = await self.get(id)
         if not product:
             return False
-
-        await self.session.delete(product)
-        await self.session.commit()
+        await self._delete(product)
         return True

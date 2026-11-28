@@ -1,47 +1,20 @@
-from app.utils import generate_access_token
-from datetime import timedelta, datetime, timezone
-import jwt
-from fastapi import HTTPException
-from sqlalchemy import select
+from uuid import UUID
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.database.models import Seller
 from app.schema.seller import SellerCreate
-from sqlalchemy.ext.asyncio import session, AsyncSession
-from passlib.context import CryptContext
-from app.config import Securitysettings as st
+from app.services.user import UserService
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
-class SellerService:
-    def __init__(self,session:AsyncSession):
-        self.session = session
+class SellerService(UserService[Seller]):
+    def __init__(self, session: AsyncSession):
+        super().__init__(Seller, session)
 
-    async def add(self,creadentials:SellerCreate)-> Seller:
-        seller = Seller(
-       **creadentials.model_dump(exclude={"password"}),
-       password_hash=pwd_context.hash(creadentials.password)
-        )
-        self.session.add(seller)
-        await self.session.commit()
-        await self.session.refresh(seller)
-        return seller
-    
-    async def get(self, id: int) -> Seller | None:
-        return await self.session.get(Seller, id)
+    async def add(self, credentials: SellerCreate) -> Seller:
+        return await self._add_user(credentials.model_dump())
 
-    async def login(self,email,password)->str:
-        result =await self.session.execute(select(Seller).where(Seller.email == email))
-        seller = result.scalar()
-        if seller is None or not pwd_context.verify(password,seller.password_hash):
-            raise HTTPException(
-                status_code=401,
-                detail = "Email or Password is not correct")
+    async def get(self, id: UUID) -> Seller | None:
+        return await self._get(id)
 
-        #generate access tode()
-        token = generate_access_token(
-            {
-                "user":{
-                    "id": str(seller.id),
-                }
-            }
-        )
-        return token
+    async def login(self, email: str, password: str) -> str:
+        return await self._generate_token(email, password)

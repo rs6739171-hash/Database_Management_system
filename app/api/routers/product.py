@@ -17,7 +17,7 @@ async def get_product(id: UUID, service: ProductDep,_ : SellerServiceDep) -> Pro
 
 @router.post("/", response_model=Product)
 async def create_product(data: ProductCreate, service: ProductDep,seller: SellerServiceDep) -> Product:
-    return await service.add(data,seller.id)
+    return await service.add(data, seller)
 
 
 @router.patch("/", response_model=Product)

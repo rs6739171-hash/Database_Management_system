@@ -22,9 +22,11 @@ test_async_session = async_sessionmaker(
 @pytest_asyncio.fixture(autouse=True)
 async def init_test_db():
     with patch("app.api.dependencies.is_jti_blacklisted", new_callable=AsyncMock) as mock_bl, \
-         patch("app.api.routers.sellers.add_jti_to_blacklist", new_callable=AsyncMock) as mock_add_bl:
+         patch("app.api.routers.sellers.add_jti_to_blacklist", new_callable=AsyncMock) as mock_add_bl, \
+         patch("app.api.routers.delivery_partner.add_jti_to_blacklist", new_callable=AsyncMock) as mock_partner_bl:
         mock_bl.return_value = False
         mock_add_bl.return_value = None
+        mock_partner_bl.return_value = None
         async with test_engine.begin() as conn:
             await conn.run_sync(SQLModel.metadata.create_all)
         yield
