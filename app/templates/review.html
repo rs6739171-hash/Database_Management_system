@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Review - AsadullahAIShip</title>
+    <style>
+        * { padding: 0; margin: 0; box-sizing: border-box; }
+        body { background-color: #f2f2f2; font-family: sans-serif; }
+        .row { display: flex; margin-inline: auto; justify-content: center; }
+        .container { width: 90vw; max-width: 560px; margin: 40px auto; padding: 30px; border-radius: 20px; border: 1px solid #ccc; background-color: white; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+        p { color: #666; text-align: center; }
+        form { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+        textarea { width: 100%; padding: .5em .75em; font-size: 14px; border-radius: .45em; background-color: #f2f2f2; border: 1px solid #ccc; }
+        input[type=submit] { padding: .6em .75em; font-size: 14px; border-radius: .45em; color: white; background-color: black; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Share Your Feedback</h1>
+        <p>Please rate your delivery experience below:</p>
+        <form method="post" action="{{ review_url }}">
+            <div class="row">
+                <label><input type="radio" name="rating" value="1" required> 1</label>&nbsp;&nbsp;
+                <label><input type="radio" name="rating" value="2" required> 2</label>&nbsp;&nbsp;
+                <label><input type="radio" name="rating" value="3" required> 3</label>&nbsp;&nbsp;
+                <label><input type="radio" name="rating" value="4" required> 4</label>&nbsp;&nbsp;
+                <label><input type="radio" name="rating" value="5" required checked> 5</label>
+            </div>
+            <textarea name="comment" rows="3" placeholder="Describe your experience..."></textarea>
+            <input type="submit" value="Submit Review">
+        </form>
+    </div>
+</body>
+</html>

@@ -186,3 +186,64 @@ async def test_seller_logout_success(client: AsyncClient):
 async def test_seller_logout_unauthorized(client: AsyncClient):
     response = await client.get("/seller/logout")
     assert response.status_code == 401
+
+
+@pytest.mark.asyncio
+async def test_seller_verify_and_password_reset(client: AsyncClient):
+    from app.utils import generate_url_safe_token
+
+    signup_res = await client.post(
+        "/seller/signup",
+        json={
+            "name": "Reset Seller",
+            "email": "resetseller@example.com",
+            "password": "oldpassword123",
+        },
+    )
+    seller_id = signup_res.json()["id"]
+
+    # Verify email
+    verify_token = generate_url_safe_token({"id": seller_id}, salt="emailverification")
+    verify_res = await client.get("/seller/verify", params={"token": verify_token})
+    assert verify_res.status_code == 200
+    assert verify_res.json() == {"detail": "Account Verified"}
+
+    # Forgot password
+    forgot_res = await client.get(
+        "/seller/forgot_password", params={"email": "resetseller@example.com"}
+    )
+    assert forgot_res.status_code == 200
+
+    # Reset password form + submission
+    reset_token = generate_url_safe_token({"id": seller_id}, salt="passwordreset")
+    form_res = await client.get(
+        "/seller/reset_password_form", params={"token": reset_token}
+    )
+    assert form_res.status_code == 200
+    assert "text/html" in form_res.headers["content-type"]
+
+    post_reset = await client.post(
+        "/seller/reset_password",
+        params={"token": reset_token},
+        data={"password": "newpassword123"},
+    )
+    assert post_reset.status_code == 200
+    assert "Password Reset Successful" in post_reset.text
+
+    # Login with new password
+    login_res = await client.post(
+        "/seller/login",
+        data={"username": "resetseller@example.com", "password": "newpassword123"},
+    )
+    assert login_res.status_code == 200
+
+
+@pytest.mark.asyncio
+async def test_home_and_scalar_docs(client: AsyncClient):
+    home_res = await client.get("/")
+    assert home_res.status_code == 200
+    assert "detail" in home_res.json()
+
+    scalar_res = await client.get("/scalar")
+    assert scalar_res.status_code == 200
+    assert "text/html" in scalar_res.headers["content-type"]

@@ -1,12 +1,16 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, ConfigDict, EmailStr
+
 
 class BaseSeller(BaseModel):
-    name:str
-    email : EmailStr
-    address: str = ""
+    name: str
+    email: EmailStr
+    address: str | None = ""
+    zip_code: int | None = None
+
 
 class SellerCreate(BaseSeller):
-    password:str
+    password: str
+
 
 class SellerRead(BaseSeller):
-    pass
+    model_config = ConfigDict(from_attributes=True)

@@ -1,17 +1,30 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import AliasChoices, BaseModel, ConfigDict, EmailStr, Field
+
 
 class BaseDeliveryPartner(BaseModel):
-    name:str
-    email : EmailStr
-    serviceable_zip_code : list[int]
-    max_handling_capacity:int
+    name: str
+    email: EmailStr
+    serviceable_zip_codes: list[int] = Field(
+        validation_alias=AliasChoices("serviceable_zip_codes", "serviceable_zip_code")
+    )
+    max_handling_capacity: int
 
-class DeliveryPartnercreate(BaseDeliveryPartner):
-    password:str
+
+class DeliveryPartnerCreate(BaseDeliveryPartner):
+    password: str
+
 
 class DeliveryPartnerRead(BaseDeliveryPartner):
-    pass
+    model_config = ConfigDict(from_attributes=True)
 
-class DeliveryPartnerUPdate(BaseModel):
-    serviceable_zip_code:list[int] | None = None
-    max_handling_capacity:int | None = None
+
+class DeliveryPartnerUpdate(BaseModel):
+    serviceable_zip_codes: list[int] | None = Field(
+        default=None,
+        validation_alias=AliasChoices("serviceable_zip_codes", "serviceable_zip_code"),
+    )
+    max_handling_capacity: int | None = None
+
+
+DeliveryPartnercreate = DeliveryPartnerCreate
+DeliveryPartnerUPdate = DeliveryPartnerUpdate

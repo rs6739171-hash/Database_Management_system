@@ -5,7 +5,17 @@ from app.config import db_settings
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
-from app.database.models import Product, Seller, DeliveryPartner
+from app.database.models import (  # noqa: F401
+    DeliveryPartner,
+    Location,
+    Product,
+    ProductEvent,
+    ProductTag,
+    Review,
+    Seller,
+    ServiceableLocationLink,
+    Tag,
+)
 
 from alembic import context
 

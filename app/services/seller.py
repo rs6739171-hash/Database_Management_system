@@ -1,4 +1,5 @@
 from uuid import UUID
+
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.models import Seller
@@ -11,7 +12,7 @@ class SellerService(UserService[Seller]):
         super().__init__(Seller, session)
 
     async def add(self, credentials: SellerCreate) -> Seller:
-        return await self._add_user(credentials.model_dump())
+        return await self._add_user(credentials.model_dump(), router_prefix="seller")
 
     async def get(self, id: UUID) -> Seller | None:
         return await self._get(id)

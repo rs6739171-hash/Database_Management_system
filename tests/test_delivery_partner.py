@@ -45,3 +45,46 @@ async def test_delivery_partner_auth_flow(client: AsyncClient):
     )
     assert logout_res.status_code == 200
     assert logout_res.json()["message"] == "Logout Successful"
+
+
+@pytest.mark.asyncio
+async def test_delivery_partner_update_and_verify(client: AsyncClient):
+    from app.utils import generate_url_safe_token
+
+    signup_res = await client.post(
+        "/delivery-partner/signup",
+        json={
+            "name": "Update Rider",
+            "email": "updaterider@example.com",
+            "password": "riderpassword123",
+            "serviceable_zip_codes": [110001],
+            "max_handling_capacity": 5,
+        },
+    )
+    partner_id = signup_res.json()["id"]
+
+    login_res = await client.post(
+        "/delivery-partner/login",
+        data={"username": "updaterider@example.com", "password": "riderpassword123"},
+    )
+    token = login_res.json()["access_token"]
+
+    update_res = await client.post(
+        "/delivery-partner/",
+        json={
+            "serviceable_zip_codes": [110001, 560001],
+            "max_handling_capacity": 20,
+        },
+        headers={"Authorization": f"Bearer {token}"},
+    )
+    assert update_res.status_code == 200
+    updated = update_res.json()
+    assert updated["serviceable_zip_codes"] == [110001, 560001]
+    assert updated["max_handling_capacity"] == 20
+
+    verify_token = generate_url_safe_token({"id": partner_id}, salt="emailverification")
+    verify_res = await client.get(
+        "/delivery-partner/verify", params={"token": verify_token}
+    )
+    assert verify_res.status_code == 200
+    assert verify_res.json() == {"detail": "Account Verified"}
