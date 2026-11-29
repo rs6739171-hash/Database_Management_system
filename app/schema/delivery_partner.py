@@ -6,7 +6,7 @@ class BaseDeliveryPartner(BaseModel):
     serviceable_zip_code : list[int]
     max_handling_capacity:int
 
-class DeliveryPartner_create(BaseDeliveryPartner):
+class DeliveryPartnercreate(BaseDeliveryPartner):
     password:str
 
 class DeliveryPartnerRead(BaseDeliveryPartner):

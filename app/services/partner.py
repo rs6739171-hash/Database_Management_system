@@ -2,7 +2,7 @@ from uuid import UUID
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.models import DeliveryPartner
-from app.schema.delivery_partner import DeliveryPartner_create, DeliveryPartnerUPdate
+from app.schema.delivery_partner import DeliveryPartnercreate, DeliveryPartnerUPdate
 from app.services.user import UserService
 
 
@@ -10,7 +10,7 @@ class PartnerService(UserService[DeliveryPartner]):
     def __init__(self, session: AsyncSession):
         super().__init__(DeliveryPartner, session)
 
-    async def add(self, credentials: DeliveryPartner_create) -> DeliveryPartner:
+    async def add(self, credentials: DeliveryPartnercreate) -> DeliveryPartner:
         data = credentials.model_dump(exclude={"serviceable_zip_code"})
         data["serviceable_zip_codes"] = credentials.serviceable_zip_code
         return await self._add_user(data)
