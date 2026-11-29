@@ -28,6 +28,21 @@ An asynchronous RESTful delivery & inventory management API built with **FastAPI
 
 ---
 
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+| :--- | :--- |
+| **FastAPI & Scalar** | Web API framework, Swagger UI, ReDoc, and Scalar OpenAPI documentation |
+| **SQLModel & SQLAlchemy 2.0** | Async ORM combining Pydantic v2 and SQLAlchemy (`asyncpg` for PostgreSQL) |
+| **Alembic** | Asynchronous database schema migrations |
+| **Redis (`redis.asyncio`)** | JWT `jti` token blacklisting and Celery message broker/backend |
+| **Celery & FastAPI-Mail** | Background email notifications with Jinja2 HTML templates |
+| **PyJWT, Passlib (`bcrypt`) & itsdangerous** | JWT auth, password hashing, and signed verification/reset/review tokens |
+| **Pytest, pytest-asyncio & aiosqlite** | Isolated async API test suite |
+| **uv** | Python package and environment manager |
+
+---
+
 ## 📂 Project Structure
 
 ```text
@@ -162,10 +177,26 @@ uv run celery -A app.worker.tasks worker --loglevel=info
 | `GET` | `/product/track?id={uuid}` | Public | HTML order tracking timeline page |
 | `GET`/`POST` | `/product/review` | Signed Token | HTML review form & rating submission |
 
+### General
+| Method | Endpoint | Auth | Description |
+| :--- | :--- | :---: | :--- |
+| `GET` | `/` | Public | Health/UUID endpoint returning a generated UUID |
+| `GET` | `/scalar` | Public | Interactive Scalar API reference UI |
+
 ---
 
 ## 🧪 Running Tests
 
+Run the asynchronous test suite using `pytest`:
+
 ```bash
 uv run pytest
 ```
+
+Tests run against an isolated in-memory SQLite database (`sqlite+aiosqlite:///:memory:`) with mocked Redis blacklisting and access logging, dropping all tables automatically after each test so no test data persists.
+
+---
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
