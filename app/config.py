@@ -9,7 +9,7 @@ _base_config = SettingsConfigDict(
 
 
 class AppSettings(BaseSettings):
-    APP_NAME: str = "AsadullahAIShip"
+    APP_NAME: str = "RishabhShip"
     APP_DOMAIN: str = "localhost:8000"
 
     model_config = _base_config
@@ -47,7 +47,7 @@ class NotificationSettings(BaseSettings):
     MAIL_FROM: str = "noreply@example.com"
     MAIL_PORT: int = 587
     MAIL_SERVER: str = ""
-    MAIL_FROM_NAME: str = "AsadullahAIShip"
+    MAIL_FROM_NAME: str = "RishabhShip"
     MAIL_STARTTLS: bool = True
     MAIL_SSL_TLS: bool = False
     USE_CREDENTIALS: bool = True

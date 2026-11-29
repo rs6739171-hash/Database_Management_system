@@ -34,7 +34,7 @@ tags_metadata = [
 ]
 
 description = """
-AsadullahAIShip Backend API helps sellers and delivery partners manage products and deliveries.
+RishabhShip Backend API (by Rishabh Shukla) helps sellers and delivery partners manage products and deliveries.
 
 ### For sellers
 - Register, verify email, and manage products.
@@ -54,7 +54,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     lifespan=lifespan,
-    title="AsadullahAIShip API",
+    title="RishabhShip API",
     summary="Delivery management for sellers and delivery partners",
     description=description,
     version="1.0.0",

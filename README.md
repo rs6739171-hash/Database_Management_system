@@ -1,6 +1,6 @@
-# 🛒 Database Management System (AsadullahAIShip Backend API)
+# 🛒 Database Management System (RishabhShip Backend API)
 
-An asynchronous RESTful delivery & inventory management API built with **FastAPI**, **SQLModel**, **PostgreSQL (`asyncpg`)**, **Redis**, **Celery**, and **Alembic**, following the layered architecture of the [FastAPI-and-Backend-Development-Course](https://github.com/AsadullahShehbaz/FastAPI-and-Backend-Development-Course) backend (excluding Docker/deployment).
+An asynchronous RESTful delivery & inventory management API built with **FastAPI**, **SQLModel**, **PostgreSQL (`asyncpg`)**, **Redis**, **Celery**, and **Alembic**, designed and developed by **Rishabh Shukla**.
 
 ---
 
@@ -96,7 +96,7 @@ Database_Management_system/
 Copy `.env.example` to `.env` and fill in your credentials:
 
 ```env
-APP_NAME=AsadullahAIShip
+APP_NAME=RishabhShip
 APP_DOMAIN=localhost:8000
 
 POSTGRES_USER=your_postgres_username
@@ -116,7 +116,7 @@ MAIL_PASSWORD=
 MAIL_FROM=noreply@example.com
 MAIL_PORT=587
 MAIL_SERVER=
-MAIL_FROM_NAME=AsadullahAIShip
+MAIL_FROM_NAME=RishabhShip
 ```
 
 ---
@@ -197,6 +197,7 @@ Tests run against an isolated in-memory SQLite database (`sqlite+aiosqlite:///:m
 
 ---
 
-## 📄 License
+## 👨‍💻 Author & License
 
+Developed by **Rishabh Shukla**.  
 This project is licensed under the [MIT License](LICENSE).
